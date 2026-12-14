@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Regression View of Token Mixing · Chuanyang Zheng</title>
+  <link rel="stylesheet" href="../blog.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../../index.html"><span aria-hidden="true">CZ</span> Chuanyang Zheng</a>
+      <nav aria-label="Main navigation">
+        <a href="../../index.html#research">Research</a>
+        <a href="../../index.html#publications">Publications</a>
+        <a href="../../blog.html">Blog</a>
+        <a href="../../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap blog-post" id="main">
+    <p class="back"><a href="../../blog.html">Back to Blog</a></p>
+    <article id="token-mixing-as-regression" aria-labelledby="regression-title">
+      <h1 id="regression-title">A Regression View of Token Mixing</h1>
+      <p class="lead">The same key–value history gives us three regression views of token mixing. Linear attention uses ridge regression in a finite feature space, Transformer attention uses Nadaraya–Watson regression, and Cubit uses kernel ridge regression.</p>
+
+      <h2>The prediction problem inside a layer</h2>
+      <p>At position <var>t</var>, a causal mixer can use the projected keys and values up through that position. Think of each key as an input, its value as the target, and the current query as the point where we want a prediction. The projections are learned during pretraining. During a forward pass, the context itself supplies the examples used by the mixer. Each attention head can therefore make a different prediction from the same sequence.</p>
+
+      <h2>Linear attention as ridge regression</h2>
+      <p>In the ridge-regression view, we fit a linear map from key features to values, then apply the map to the query features. Let <var>X</var> be the matrix of features for the visible keys and <var>V</var> the matrix of their values. We minimize squared prediction error with an L2 penalty on the weight matrix <var>W</var>.</p>
+      <div class="equation" role="math" aria-label="Minimize over W the squared Frobenius norm of X W minus V, plus lambda times the squared Frobenius norm of W.">
+        minimize<sub><var>W</var></sub> ‖<var>XW</var> − <var>V</var>‖<sub>F</sub><sup>2</sup> + λ‖<var>W</var>‖<sub>F</sub><sup>2</sup>
+      </div>
+      <p>For a fixed feature dimension, the fit depends on two running statistics: the feature Gram matrix <var>X</var><sup>⊤</sup><var>X</var> and the feature–value matrix <var>X</var><sup>⊤</sup><var>V</var>. Both can be updated as each token arrives. This gives us a way to store what the regression needs without keeping every past key and value. The ridge objective describes the target fit. A particular linear-attention recurrence may use a simpler update and only approximate that solution.</p>
+
+      <h2>Transformer attention as kernel smoothing</h2>
+      <p>Softmax attention compares the query to each key, exponentiates the scaled scores, and normalizes across the visible tokens. The output is a weighted average of their values. This is the Nadaraya–Watson estimator with an exponential similarity function. The weights are nonnegative and sum to one for each query.</p>
+      <div class="equation" role="math" aria-label="The prediction is the sum of kernel weighted values divided by the sum of kernel weights.">
+        <var>ŷ</var>(<var>q</var>) = Σ<sub>i</sub> κ(<var>q</var>, <var>k</var><sub>i</sub>) <var>v</var><sub>i</sub> / Σ<sub>i</sub> κ(<var>q</var>, <var>k</var><sub>i</sub>)
+      </div>
+      <p>Consider two nearly identical keys. Both can get a high score, and both contribute to the weighted average. The denominator accounts for the total score, while the estimator has no separate term for how similar those two keys are to one another. Standard dense causal attention also computes a growing set of query–key scores: the number of pairs is quadratic in sequence length. <a href="https://arxiv.org/html/2605.06501#S3.SS2">Attention as regression</a></p>
+
+      <h2>Cubit as kernel ridge regression</h2>
+      <p>Cubit asks what happens if we fit the values jointly. Let <var>K</var> be the matrix of similarities between context keys, <var>V</var> the observed values, and <var>k</var>(<var>q</var>) the vector of similarities between the query and those keys. In kernel ridge regression, we first solve a regularized linear system for the coefficients, then use the query’s similarities to read out a prediction.</p>
+      <div class="equation" role="math" aria-label="Solve K plus lambda I times alpha equals V. Predict with k of q transpose times alpha.">
+        (<var>K</var> + λ<var>I</var>)α = <var>V</var><br>
+        <var>ŷ</var>(<var>q</var>) = <var>k</var>(<var>q</var>)<sup>⊤</sup>α
+      </div>
+      <p>Two nearly identical keys now interact through the Gram matrix. Their coefficients are fitted together, and regularization makes the fit less sensitive to poorly conditioned directions. The statistical rule also changes the computational problem. A cheap implementation of softmax does not give us a cheap solver for this system. Our Cubit experiments suggest a benefit for long sequences, and the next question is where that benefit holds at matched compute and memory. <a href="https://arxiv.org/abs/2605.06501">Cubit</a></p>
+
+      <h2>What would start another wave?</h2>
+      <p>For us, the current wave began with the public launch of ChatGPT in late 2022. Based on GPT‑3.5, it made a capability improvement visible in everyday use. People could give a model instructions, refine them in conversation, and get a result they could use. <a href="https://openai.com/index/chatgpt/">Introducing ChatGPT</a></p>
+      <p>If we want to break through today’s architecture limits, we need a new wave of architecture research. I would start with experiments that hold training and inference budgets fixed, then vary the regression objective, the solver, and the state the mixer keeps. Test retrieval and overwriting on controlled sequences, then check whether the same changes improve language modeling and downstream tasks at longer contexts. A new wave starts when a different architecture makes a capability reliably usable that the old one struggled to deliver.</p>
+    </article>
+  </main>
+</body>
+</html>
