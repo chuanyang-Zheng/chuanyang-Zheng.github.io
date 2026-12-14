@@ -1,27 +1,12 @@
-
-.publications { padding-block: clamp(3rem, 7vw, 6rem); }
-.papers { margin: 1.8rem 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
-.papers li { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: .35rem 1.3rem; padding-block: 1.35rem; border-top: 1px solid var(--line); }
-.papers li:target { background: #eaf0e8; }
-.venue { color: var(--green); font-size: .875rem; font-weight: 700; }
-.papers h3 { font-size: 1.13rem; line-height: 1.35; }
-.papers h3 a { color: var(--ink); text-decoration: none; }
-.papers h3 a:hover { color: var(--green); text-decoration: underline; }
-.papers p { color: var(--muted); margin-top: .35rem; }
-.code { display: inline-block; margin-top: .45rem; font-size: .9rem; }
-
-footer { background: #1d3228; color: #fff; padding-block: 2.5rem; }
-footer h2 { font-size: 2rem; margin-bottom: .5rem; }
-footer a { color: #d8e9da; }
-
-@media (max-width: 44rem) {
-  .hero { grid-template-columns: 1fr; }
-  .portrait { width: min(62%, 13rem); }
-}
-@media (max-width: 32rem) {
-  .papers li { grid-template-columns: 1fr; }
-}
-  </style>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chuanyang Zheng’s academic homepage. Research in language model architecture.">
+  <meta name="theme-color" content="#f7f8f4">
+  <title>Chuanyang Zheng · Academic Homepage</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -103,39 +88,9 @@ footer a { color: #d8e9da; }
             <div>
               <h3><a href="https://aclanthology.org/2025.emnlp-main.397/">Self-Adjust Softmax</a></h3>
               <p><strong>Chuanyang Zheng</strong>, Yihang Gao, Guoxuan Chen, Han Shi, Jing Xiong, Xiaozhe Ren, Chao Huang, Zhenguo Li, and Yu Li</p>
-              <p>Self-Adjust Softmax modifies the attention normalization function to improve gradient behavior for high-scoring tokens.</p>
             </div>
           </li>
           <li id="dape-v2">
             <span class="venue">ACL 2025</span>
             <div>
               <h3><a href="https://aclanthology.org/2025.acl-long.522/">DAPE V2: Process Attention Score as Feature Map for Length Extrapolation</a></h3>
-              <p><strong>Chuanyang Zheng</strong>, Yihang Gao, Han Shi, Jing Xiong, Jiankai Sun, Jingyao Li, Minbin Huang, Xiaozhe Ren, Michael Ng, Xin Jiang, Zhenguo Li, and Yu Li</p>
-              <p>DAPE V2 processes attention scores as feature maps to help Transformers generalize to longer sequences.</p>
-            </div>
-          </li>
-          <li id="dape">
-            <span class="venue">NeurIPS 2024</span>
-            <div>
-              <h3><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/2f050fa9f0d898e3f265d515f50ae8f9-Abstract-Conference.html">DAPE: Data-Adaptive Positional Encoding for Length Extrapolation</a></h3>
-              <p><strong>Chuanyang Zheng</strong>, Yihang Gao, Han Shi, Minbin Huang, Jingyao Li, Jing Xiong, Xiaozhe Ren, Michael Ng, Xin Jiang, Zhenguo Li, and Yu Li</p>
-              <p>DAPE adapts positional encoding to the input context so Transformers can generalize beyond their training sequence lengths.</p>
-              <a class="code" href="https://github.com/chuanyang-Zheng/DAPE">Code</a>
-            </div>
-          </li>
-        </ol>
-      </section>
-    </section>
-  </main>
-
-  <footer id="contact">
-    <div class="wrap footer-inner">
-      <div>
-        <h2>Contact</h2>
-        <a href="mailto:cyzhengme@gmail.com">cyzhengme@gmail.com</a>
-      </div>
-      <a href="#top">Back to top</a>
-    </div>
-  </footer>
-</body>
-</html>
