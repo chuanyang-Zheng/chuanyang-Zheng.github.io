@@ -1,96 +1,141 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Chuanyang Zheng’s academic homepage. Research in language model architecture.">
-  <meta name="theme-color" content="#f7f8f4">
-  <title>Chuanyang Zheng · Academic Homepage</title>
-  <style>
-:root {
-  color-scheme: light;
-  --paper: #f7f8f4;
-  --ink: #1d2721;
-  --muted: #4d5b53;
-  --green: #245942;
-  --line: #d6ddd3;
-  --serif: Georgia, "Times New Roman", serif;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--paper);
-  color: var(--ink);
-  line-height: 1.6;
-}
 
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; }
-h1, h2, h3, p, figure { margin: 0; }
-a { color: var(--green); text-underline-offset: .25em; }
-a:hover { text-decoration-thickness: 2px; }
-a:focus-visible { outline: 2px solid #367759; outline-offset: 5px; }
-[id] { scroll-margin-top: 1.5rem; }
-.wrap { width: min(68rem, calc(100% - 3rem)); margin-inline: auto; }
-.skip { position: absolute; top: .75rem; left: 1.5rem; transform: translateY(-180%); }
-.skip:focus { transform: none; padding: .5rem 1rem; background: white; z-index: 1; }
+.publications { padding-block: clamp(3rem, 7vw, 6rem); }
+.papers { margin: 1.8rem 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.papers li { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: .35rem 1.3rem; padding-block: 1.35rem; border-top: 1px solid var(--line); }
+.papers li:target { background: #eaf0e8; }
+.venue { color: var(--green); font-size: .875rem; font-weight: 700; }
+.papers h3 { font-size: 1.13rem; line-height: 1.35; }
+.papers h3 a { color: var(--ink); text-decoration: none; }
+.papers h3 a:hover { color: var(--green); text-decoration: underline; }
+.papers p { color: var(--muted); margin-top: .35rem; }
+.code { display: inline-block; margin-top: .45rem; font-size: .9rem; }
 
-.header { border-bottom: 1px solid var(--line); }
-.header-inner, .footer-inner, .section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  flex-wrap: wrap;
-}
-.header-inner { min-height: 4.75rem; padding-block: .8rem; }
-.wordmark, nav a { color: var(--ink); font-weight: 650; text-decoration: none; }
-.wordmark { display: inline-flex; align-items: center; gap: .75rem; }
-.wordmark span {
-  display: grid;
-  place-items: center;
-  width: 2.35rem;
-  height: 2.35rem;
-  border-radius: 50%;
-  background: var(--green);
-  color: white;
-  font-family: var(--serif);
-}
-nav { display: flex; flex-wrap: wrap; gap: .75rem 1.65rem; font-size: .9rem; }
-nav a:hover, .wordmark:hover { text-decoration: underline; }
+footer { background: #1d3228; color: #fff; padding-block: 2.5rem; }
+footer h2 { font-size: 2rem; margin-bottom: .5rem; }
+footer a { color: #d8e9da; }
 
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 19rem) minmax(0, 35rem);
-  align-items: center;
-  justify-content: center;
-  gap: clamp(2rem, 6vw, 4.5rem);
-  padding-block: clamp(2.75rem, 6vw, 5rem);
+@media (max-width: 44rem) {
+  .hero { grid-template-columns: 1fr; }
+  .portrait { width: min(62%, 13rem); }
 }
-h1, h2 { font-family: var(--serif); font-weight: 500; }
-h1 { font-size: clamp(3.2rem, 7vw, 5.5rem); line-height: .96; letter-spacing: -.065em; }
-.chinese { margin-top: .85rem; font-size: 1.35rem; letter-spacing: .14em; color: var(--green); }
-.summary { margin-top: 1.6rem; max-width: 36rem; font-size: clamp(1.12rem, 1.7vw, 1.32rem); line-height: 1.5; }
-.background { margin-top: .9rem; max-width: 36rem; color: var(--muted); }
-.links { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.6rem; }
-.links a {
-  display: inline-block;
-  border: 1px solid var(--line);
-  border-radius: .35rem;
-  padding: .55rem .95rem;
-  font-size: .9rem;
-  font-weight: 650;
-  text-decoration: none;
+@media (max-width: 32rem) {
+  .papers li { grid-template-columns: 1fr; }
 }
-.links a:hover { text-decoration: underline; }
-.links .primary { background: var(--green); border-color: var(--green); color: white; }
-.portrait img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 37%;
-}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header" id="top">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top"><span aria-hidden="true">CZ</span> Chuanyang Zheng</a>
+      <nav aria-label="Main navigation">
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-h2 { font-size: clamp(2.15rem, 4.5vw, 3.5rem); line-height: 1.08; letter-spacing: -.045em; }
-.research { background: #eaf0e8; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="name">
+      <figure class="portrait">
+        <img src="assets/portrait.jpg" width="2448" height="3264" alt="Portrait of Chuanyang Zheng">
+      </figure>
+      <div class="intro">
+        <h1 id="name">Chuanyang<br>Zheng</h1>
+        <p class="chinese" lang="zh-Hans">郑传阳</p>
+        <p class="summary">I study language model architecture, with a focus on token mixing, normalization, and generalization to longer sequences.</p>
+        <p class="background">I received my BSc in Computer Science from Hong Kong Baptist University in 2021 and my PhD from The Chinese University of Hong Kong in 2025. I joined Morgan Stanley as a Director in 2025. I am currently a Principal Researcher on Huawei’s Pangu Pretraining Architecture team.</p>
+        <div class="links">
+          <a class="primary" href="https://scholar.google.com/citations?user=LWwh7K4AAAAJ&amp;hl=en">Google Scholar</a>
+          <a class="secondary" href="https://github.com/chuanyang-Zheng">GitHub</a>
+          <a class="secondary" href="mailto:cyzhengme@gmail.com">Email</a>
+        </div>
+      </div>
+    </section>
 
-.research-summary { max-width: 42rem; margin-top: .9rem; color: var(--muted); }
+    <section class="research" id="research" aria-labelledby="research-title">
+      <div class="wrap">
+        <h2 id="research-title">Language Model Architecture</h2>
+        <p class="research-summary">My work explores how language models mix information across tokens, normalize their internal representations, and generalize to longer contexts.</p>
+      </div>
+
+      <section class="wrap publications" id="publications" aria-labelledby="publication-title">
+        <div class="section-header">
+          <h2 id="publication-title">Selected Publications</h2>
+          <a href="https://scholar.google.com/citations?user=LWwh7K4AAAAJ&amp;hl=en">Full list on Google Scholar</a>
+        </div>
+        <ol class="papers">
+          <li id="cubit">
+            <span class="venue">arXiv 2026</span>
+            <div>
+              <h3><a href="https://arxiv.org/abs/2605.06501">Cubit: Token Mixer with Kernel Ridge Regression</a></h3>
+              <p><strong>Chuanyang Zheng</strong>, Jiankai Sun, Yihang Gao, Yuehao Wang, Liangchen Tan, Mac Schwager, Anderson Schneider, Yuriy Nevmyvaka, and Xiaodong Liu</p>
+              <p>Cubit uses kernel ridge regression to mix information across tokens and evaluates the approach on long-sequence language modeling.</p>
+            </div>
+          </li>
+          <li id="geonorm">
+            <span class="venue">arXiv 2026</span>
+            <div>
+              <h3><a href="https://arxiv.org/abs/2601.22095">GeoNorm: Unify Pre-Norm and Post-Norm with Geodesic Optimization</a></h3>
+              <p><strong>Chuanyang Zheng</strong>, Jiankai Sun, Yihang Gao, Chi Wang, Yuehao Wang, Jing Xiong, Liliang Ren, Bo Peng, Qingmei Wang, Xiaoran Shang, Mac Schwager, Anderson Schneider, Yuriy Nevmyvaka, and Xiaodong Liu</p>
+              <p>GeoNorm uses geodesic updates to bring Pre-Norm and Post-Norm into a common framework for Transformers.</p>
+            </div>
+          </li>
+          <li id="moe">
+            <span class="venue">ICLR 2026</span>
+            <div>
+              <h3><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/0ab8e727fec38a0b057861e3cbeca158-Abstract-Conference.html">Understanding the Mixture-of-Experts with Nadaraya-Watson Kernel</a></h3>
+              <p><strong>Chuanyang Zheng</strong>, Jiankai Sun, Yihang Gao, Enze Xie, Yuehao Wang, Peihao Wang, Ting Xu, Matthew Chang, Liliang Ren, Jingyao Li, Jing Xiong, Kashif Rasul, Mac Schwager, Anderson Schneider, Zhangyang Wang, and Yuriy Nevmyvaka</p>
+              <p>The paper analyzes how mixture-of-experts routers weight expert outputs through the lens of kernel regression.</p>
+            </div>
+          </li>
+          <li id="sas">
+            <span class="venue">NeurIPS 2025</span>
+            <div>
+              <h3><a href="https://papers.neurips.cc/paper_files/paper/2025/hash/322e20d875f4c2b0c29763e807f85d88-Abstract-Conference.html">SAS: Simulated Attention Score</a></h3>
+              <p><strong>Chuanyang Zheng</strong>, Jiankai Sun, Yihang Gao, Yuehao Wang, Peihao Wang, Jing Xiong, Liliang Ren, Hao Cheng, Janardhan Kulkarni, Yelong Shen, Zhangyang Wang, Mac Schwager, Anderson Schneider, Xiaodong Liu, and Jianfeng Gao</p>
+              <p>SAS simulates more attention heads and larger key and query feature dimensions while keeping the model compact.</p>
+            </div>
+          </li>
+          <li id="self-adjust">
+            <span class="venue">EMNLP 2025</span>
+            <div>
+              <h3><a href="https://aclanthology.org/2025.emnlp-main.397/">Self-Adjust Softmax</a></h3>
+              <p><strong>Chuanyang Zheng</strong>, Yihang Gao, Guoxuan Chen, Han Shi, Jing Xiong, Xiaozhe Ren, Chao Huang, Zhenguo Li, and Yu Li</p>
+              <p>Self-Adjust Softmax modifies the attention normalization function to improve gradient behavior for high-scoring tokens.</p>
+            </div>
+          </li>
+          <li id="dape-v2">
+            <span class="venue">ACL 2025</span>
+            <div>
+              <h3><a href="https://aclanthology.org/2025.acl-long.522/">DAPE V2: Process Attention Score as Feature Map for Length Extrapolation</a></h3>
+              <p><strong>Chuanyang Zheng</strong>, Yihang Gao, Han Shi, Jing Xiong, Jiankai Sun, Jingyao Li, Minbin Huang, Xiaozhe Ren, Michael Ng, Xin Jiang, Zhenguo Li, and Yu Li</p>
+              <p>DAPE V2 processes attention scores as feature maps to help Transformers generalize to longer sequences.</p>
+            </div>
+          </li>
+          <li id="dape">
+            <span class="venue">NeurIPS 2024</span>
+            <div>
+              <h3><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/2f050fa9f0d898e3f265d515f50ae8f9-Abstract-Conference.html">DAPE: Data-Adaptive Positional Encoding for Length Extrapolation</a></h3>
+              <p><strong>Chuanyang Zheng</strong>, Yihang Gao, Han Shi, Minbin Huang, Jingyao Li, Jing Xiong, Xiaozhe Ren, Michael Ng, Xin Jiang, Zhenguo Li, and Yu Li</p>
+              <p>DAPE adapts positional encoding to the input context so Transformers can generalize beyond their training sequence lengths.</p>
+              <a class="code" href="https://github.com/chuanyang-Zheng/DAPE">Code</a>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap footer-inner">
+      <div>
+        <h2>Contact</h2>
+        <a href="mailto:cyzhengme@gmail.com">cyzhengme@gmail.com</a>
+      </div>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
