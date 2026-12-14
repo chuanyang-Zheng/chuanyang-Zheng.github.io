@@ -1,0 +1,118 @@
+:root {
+  color-scheme: light;
+  --paper: #f7f8f4;
+  --ink: #1d2721;
+  --muted: #4d5b53;
+  --green: #245942;
+  --line: #d6ddd3;
+  --serif: Georgia, "Times New Roman", serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p, figure { margin: 0; }
+a { color: var(--green); text-underline-offset: .25em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid #367759; outline-offset: 5px; }
+[id] { scroll-margin-top: 1.5rem; }
+.wrap { width: min(68rem, calc(100% - 3rem)); margin-inline: auto; }
+.skip { position: absolute; top: .75rem; left: 1.5rem; transform: translateY(-180%); }
+.skip:focus { transform: none; padding: .5rem 1rem; background: white; z-index: 1; }
+
+.header { border-bottom: 1px solid var(--line); }
+.header-inner, .footer-inner, .section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+}
+.header-inner { min-height: 4.75rem; padding-block: .8rem; }
+.wordmark, nav a { color: var(--ink); font-weight: 650; text-decoration: none; }
+.wordmark { display: inline-flex; align-items: center; gap: .75rem; }
+.wordmark span {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  font-family: var(--serif);
+}
+nav { display: flex; flex-wrap: wrap; gap: .75rem 1.65rem; font-size: .9rem; }
+nav a:hover, .wordmark:hover { text-decoration: underline; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, .57fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 6rem);
+  padding-block: clamp(3rem, 8vw, 6.5rem);
+}
+.eyebrow {
+  margin-bottom: 1.1rem;
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+h1, h2 { font-family: var(--serif); font-weight: 500; }
+h1 { font-size: clamp(3.2rem, 7.8vw, 6.4rem); line-height: .96; letter-spacing: -.065em; }
+.chinese { margin-top: .85rem; font-size: 1.35rem; letter-spacing: .14em; color: var(--green); }
+.summary { margin-top: 1.6rem; max-width: 36rem; font-size: clamp(1.12rem, 1.7vw, 1.32rem); line-height: 1.5; }
+.background { margin-top: .9rem; max-width: 36rem; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.6rem; }
+.links a {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  padding: .55rem .95rem;
+  font-size: .9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.links a:hover { text-decoration: underline; }
+.links .primary { background: var(--green); border-color: var(--green); color: white; }
+.portrait { padding: .65rem; border: 1px solid var(--line); background: #fff; }
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 4.8;
+  object-fit: cover;
+  object-position: 50% 37%;
+}
+
+h2 { font-size: clamp(2.15rem, 4.5vw, 3.5rem); line-height: 1.08; letter-spacing: -.045em; }
+.research { background: #eaf0e8; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+
+.research-summary { max-width: 42rem; margin-top: .9rem; color: var(--muted); }
+
+.publications { padding-block: clamp(3rem, 7vw, 6rem); }
+.papers { margin: 1.8rem 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.papers li { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: .35rem 1.3rem; padding-block: 1.35rem; border-top: 1px solid var(--line); }
+.papers li:target { background: #eaf0e8; }
+.venue { color: var(--green); font-size: .875rem; font-weight: 700; }
+.papers h3 { font-size: 1.13rem; line-height: 1.35; }
+.papers h3 a { color: var(--ink); text-decoration: none; }
+.papers h3 a:hover { color: var(--green); text-decoration: underline; }
+.papers p { color: var(--muted); margin-top: .35rem; }
+.code { display: inline-block; margin-top: .45rem; font-size: .9rem; }
+
+footer { background: #1d3228; color: #fff; padding-block: 2.5rem; }
+footer h2 { font-size: 2rem; margin-bottom: .5rem; }
+footer a { color: #d8e9da; }
+
+@media (max-width: 44rem) {
+  .hero { grid-template-columns: 1fr; }
+  .portrait { width: min(100%, 19rem); }
+}
+@media (max-width: 32rem) {
+  .papers li { grid-template-columns: 1fr; }
+}
