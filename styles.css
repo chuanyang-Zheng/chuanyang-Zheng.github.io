@@ -49,21 +49,14 @@ nav a:hover, .wordmark:hover { text-decoration: underline; }
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(14rem, .57fr);
+  grid-template-columns: minmax(0, 19rem) minmax(0, 35rem);
   align-items: center;
-  gap: clamp(2rem, 7vw, 6rem);
-  padding-block: clamp(3rem, 8vw, 6.5rem);
-}
-.eyebrow {
-  margin-bottom: 1.1rem;
-  font-size: .875rem;
-  font-weight: 700;
-  letter-spacing: .11em;
-  text-transform: uppercase;
-  color: var(--green);
+  justify-content: center;
+  gap: clamp(2rem, 6vw, 4.5rem);
+  padding-block: clamp(2.75rem, 6vw, 5rem);
 }
 h1, h2 { font-family: var(--serif); font-weight: 500; }
-h1 { font-size: clamp(3.2rem, 7.8vw, 6.4rem); line-height: .96; letter-spacing: -.065em; }
+h1 { font-size: clamp(3.2rem, 7vw, 5.5rem); line-height: .96; letter-spacing: -.065em; }
 .chinese { margin-top: .85rem; font-size: 1.35rem; letter-spacing: .14em; color: var(--green); }
 .summary { margin-top: 1.6rem; max-width: 36rem; font-size: clamp(1.12rem, 1.7vw, 1.32rem); line-height: 1.5; }
 .background { margin-top: .9rem; max-width: 36rem; color: var(--muted); }
@@ -79,12 +72,11 @@ h1 { font-size: clamp(3.2rem, 7.8vw, 6.4rem); line-height: .96; letter-spacing: 
 }
 .links a:hover { text-decoration: underline; }
 .links .primary { background: var(--green); border-color: var(--green); color: white; }
-.portrait { padding: .65rem; border: 1px solid var(--line); background: #fff; }
 .portrait img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 4.8;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 50% 37%;
 }
@@ -111,7 +103,7 @@ footer a { color: #d8e9da; }
 
 @media (max-width: 44rem) {
   .hero { grid-template-columns: 1fr; }
-  .portrait { width: min(100%, 19rem); }
+  .portrait { width: min(62%, 13rem); }
 }
 @media (max-width: 32rem) {
   .papers li { grid-template-columns: 1fr; }
