@@ -14,13 +14,13 @@
       <nav aria-label="Main navigation">
         <a href="../../index.html#research">Research</a>
         <a href="../../index.html#publications">Publications</a>
-        <a href="../../blog.html">Blog</a>
+        <a href="../blog.html">Blog</a>
         <a href="../../index.html#contact">Contact</a>
       </nav>
     </div>
   </header>
   <main class="wrap blog-post" id="main">
-    <p class="back"><a href="../../blog.html">Back to Blog</a></p>
+    <p class="back"><a href="../blog.html">Back to Blog</a></p>
     <article id="token-mixing-as-regression" aria-labelledby="regression-title">
       <h1 id="regression-title">A Regression View of Token Mixing</h1>
       <p class="lead">The same key–value history gives us three regression views of token mixing. Linear attention uses ridge regression in a finite feature space, Transformer attention uses Nadaraya–Watson regression, and Cubit uses kernel ridge regression.</p>
@@ -28,12 +28,23 @@
       <h2>The prediction problem inside a layer</h2>
       <p>At position <var>t</var>, a causal mixer can use the projected keys and values up through that position. Think of each key as an input, its value as the target, and the current query as the point where we want a prediction. The projections are learned during pretraining. During a forward pass, the context itself supplies the examples used by the mixer. Each attention head can therefore make a different prediction from the same sequence.</p>
 
-      <h2>Linear attention as ridge regression</h2>
-      <p>In the ridge-regression view, we fit a linear map from key features to values, then apply the map to the query features. Let <var>X</var> be the matrix of features for the visible keys and <var>V</var> the matrix of their values. We minimize squared prediction error with an L2 penalty on the weight matrix <var>W</var>.</p>
-      <div class="equation" role="math" aria-label="Minimize over W the squared Frobenius norm of X W minus V, plus lambda times the squared Frobenius norm of W.">
-        minimize<sub><var>W</var></sub> ‖<var>XW</var> − <var>V</var>‖<sub>F</sub><sup>2</sup> + λ‖<var>W</var>‖<sub>F</sub><sup>2</sup>
+      <h2>Linear attention from the Kalman gain</h2>
+      <p>Treat the key-to-value map as a static state. Let <var>x</var><sub>t</sub> = φ(<var>k</var><sub>t</sub>) be a column vector of key features, and let <var>W</var> map features to values through <var>W</var><sup>⊤</sup><var>x</var><sub>t</sub>. We use a zero prior mean, prior covariance <var>P</var><sub>0</sub> = λ<sup>−1</sup><var>I</var> with λ &gt; 0, zero process noise, and unit observation noise for each value coordinate. Each coordinate gets the same gain because it sees the same key features.</p>
+      <p>Before writing the new value, the state predicts <var>W</var><sub>t−1</sub><sup>⊤</sup><var>x</var><sub>t</sub>. To decide how much of the residual to write, divide the covariance between the state and the observation by the observation's predictive variance. This gives the Kalman gain.</p>
+      <div class="equation" role="math" aria-label="The Kalman gain is P at t minus one times x at t, divided by one plus x at t transpose times P at t minus one times x at t.">
+        <var>g</var><sub>t</sub> = <var>P</var><sub>t−1</sub><var>x</var><sub>t</sub> / (1 + <var>x</var><sub>t</sub><sup>⊤</sup><var>P</var><sub>t−1</sub><var>x</var><sub>t</sub>)
       </div>
-      <p>For a fixed feature dimension, the fit depends on two running statistics: the feature Gram matrix <var>X</var><sup>⊤</sup><var>X</var> and the feature–value matrix <var>X</var><sup>⊤</sup><var>V</var>. Both can be updated as each token arrives. This gives us a way to store what the regression needs without keeping every past key and value. The ridge objective describes the target fit. A particular linear-attention recurrence may use a simpler update and only approximate that solution.</p>
+      <p>The gain determines where and how strongly to write. The value residual determines what to write. Updating the covariance reduces uncertainty in directions explained by the new key.</p>
+      <div class="equation" role="math" aria-label="The new state is the old state plus the gain times the transposed value residual. The new covariance is the old covariance minus the gain times the transposed key times the old covariance.">
+        <var>W</var><sub>t</sub> = <var>W</var><sub>t−1</sub> + <var>g</var><sub>t</sub>(<var>v</var><sub>t</sub> − <var>W</var><sub>t−1</sub><sup>⊤</sup><var>x</var><sub>t</sub>)<sup>⊤</sup><br>
+        <var>P</var><sub>t</sub> = <var>P</var><sub>t−1</sub> − <var>g</var><sub>t</sub><var>x</var><sub>t</sub><sup>⊤</sup><var>P</var><sub>t−1</sub>
+      </div>
+      <p>Applying the Sherman–Morrison identity to the covariance update gives <var>P</var><sub>t</sub><sup>−1</sup> = λ<var>I</var> + Σ<sub>i≤t</sub><var>x</var><sub>i</sub><var>x</var><sub>i</sub><sup>⊤</sup>. The corresponding update to <var>P</var><sub>t</sub><sup>−1</sup><var>W</var><sub>t</sub> adds <var>x</var><sub>t</sub><var>v</var><sub>t</sub><sup>⊤</sup> at each step. Together these are the normal equations for ridge regression on the visible prefix. If <var>X</var><sub>t</sub> stacks the key features as rows and <var>V</var><sub>t</sub> stacks the values, the readout is</p>
+      <div class="equation" role="math" aria-label="W is the inverse of X transpose X plus lambda I, times X transpose V. The predicted value is W transpose times the query features.">
+        <var>W</var><sub>t</sub> = (<var>X</var><sub>t</sub><sup>⊤</sup><var>X</var><sub>t</sub> + λ<var>I</var>)<sup>−1</sup><var>X</var><sub>t</sub><sup>⊤</sup><var>V</var><sub>t</sub><br>
+        <var>ŷ</var><sub>t</sub> = <var>W</var><sub>t</sub><sup>⊤</sup>φ(<var>q</var><sub>t</sub>)
+      </div>
+      <p>This gives an exact ridge-regression mixer with a state whose size is independent of sequence length. The full covariance still costs space quadratic in the feature dimension. Simpler linear-attention rules can use cheaper state updates. Their relation to this ridge solution depends on what those updates retain. <a href="https://proceedings.mlr.press/v144/totaro21a/totaro21a.pdf">Kalman filtering and recursive least squares</a></p>
 
       <h2>Transformer attention as kernel smoothing</h2>
       <p>Softmax attention compares the query to each key, exponentiates the scaled scores, and normalizes across the visible tokens. The output is a weighted average of their values. This is the Nadaraya–Watson estimator with an exponential similarity function. The weights are nonnegative and sum to one for each query.</p>
